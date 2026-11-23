@@ -135,6 +135,27 @@ const LAXOR = [
     ]
   },
 
+  {
+    id: "spanska-v48",
+    amne: "Spanska",
+    titel: "Hablamos después",
+    till: "2026-11-27",
+    typ: "glosor",
+    sprak: "es",
+    glosor: [
+      { es:"Me gusta jugar al fútbol", sv:"jag gillar att spela fotboll", svAlt:["jag tycker om att spela fotboll"] },
+      { es:"Eres alto",           sv:"du är lång",           esAlt:["eres alta"] },
+      { es:"¡Qué sorpresa!",      sv:"Vilken överraskning!" },
+      { es:"el chico",            sv:"killen",               esAlt:["chico"], svAlt:["kille","pojken","pojke"] },
+      { es:"Soy alérgica",        sv:"jag är allergisk",     esAlt:["soy alérgico"] },
+      { es:"Tengo prisa",         sv:"jag har bråttom" },
+      { es:"¿Hablamos después?",  sv:"ska vi höras sen?",    svAlt:["ska vi höras senare","ska vi prata sen","ska vi prata senare","hörs vi sen"] },
+      { es:"¿Qué hora es?",       sv:"Vad är klockan?",      svAlt:["hur mycket är klockan"] },
+      { es:"Son las nueve",       sv:"klockan är nio",       esAlt:["son la nueve"] },   /* läraren skrev "son la nueve" */
+      { es:"Hasta pronto",        sv:"vi hörs snart",        svAlt:["vi ses snart","hej så länge"] }
+    ]
+  },
+
   /* ---- Klocka: dra visarna så att klockan visar rätt tid ------------------
      antal   hur många klockslag per omgång (5 som standard)
      former  vilka slags klockslag som kommer: "hel" (Klockan 5), "over"
