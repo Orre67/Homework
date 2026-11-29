@@ -156,6 +156,27 @@ const LAXOR = [
     ]
   },
 
+  {
+    id: "spanska-v49",
+    amne: "Spanska",
+    titel: "Mat – comida",
+    till: "2026-12-04",
+    typ: "glosor",
+    sprak: "es",
+    glosor: [
+      { es:"arroz",        sv:"ris",      esAlt:["el arroz"] },
+      { es:"queso",        sv:"ost",      esAlt:["el queso"] },
+      { es:"pan",          sv:"bröd",     esAlt:["el pan"] },
+      { es:"naranja",      sv:"apelsin",  esAlt:["la naranja"] },
+      { es:"manzana",      sv:"äpple",    esAlt:["la manzana"] },
+      { es:"patata/papas", sv:"potatis",  esAlt:["patata","papas","papa","patatas","la patata","las papas"] },
+      { es:"ensalada",     sv:"sallad",   esAlt:["la ensalada"] },
+      { es:"tomate",       sv:"tomat",    esAlt:["el tomate"] },
+      { es:"azúcar",       sv:"socker",   esAlt:["el azúcar"] },
+      { es:"sal",          sv:"salt",     esAlt:["la sal"] }
+    ]
+  },
+
   /* ---- Klocka: dra visarna så att klockan visar rätt tid ------------------
      antal   hur många klockslag per omgång (5 som standard)
      former  vilka slags klockslag som kommer: "hel" (Klockan 5), "over"
