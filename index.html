@@ -366,6 +366,39 @@
   .stycke figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:8px}
   .hemi{display:block;width:100%;max-width:300px;margin:0 auto}
 
+  /* Extra (överkurs) i texten och i svaren */
+  .extra{border-left:4px solid var(--accent);padding:2px 0 2px 12px;font-style:italic}
+  .extra .tagg{font-style:normal}
+  .tagg{display:inline-block;font:700 .66rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;
+    background:var(--accent);color:#fff;padding:4px 7px 3px;margin-right:6px;vertical-align:2px}
+  .lasalla{margin-top:10px}
+
+  /* Instuderingsfrågor: tryck på frågan så syns svaret */
+  .inst details{border-top:2px solid var(--tile-shade)}
+  .inst details:last-of-type{border-bottom:2px solid var(--tile-shade)}
+  .inst summary{list-style:none;cursor:pointer;display:flex;gap:10px;align-items:flex-start;padding:12px 2px;
+    font-weight:700;font-size:1.02rem;line-height:1.4}
+  .inst summary::-webkit-details-marker{display:none}
+  .inst summary .nr{flex:none;min-width:1.7em;color:var(--accent)}
+  .inst summary .pil{margin-left:auto;flex:none;transition:transform .2s;color:var(--muted)}
+  .inst details[open] .pil{transform:rotate(90deg)}
+  .inst .svar{padding:0 2px 14px calc(1.7em + 12px)}
+  .inst .svar p{margin:0 0 8px;line-height:1.5}
+  .inst .svar ul{margin:0 0 8px;padding-left:20px}
+  .inst .svar .say{float:right;margin:0 0 6px 8px}
+
+  /* Begreppskort som vänds */
+  .kortlek{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:520px){ .kortlek{grid-template-columns:1fr 1fr} }
+  .vkort{position:relative;aspect-ratio:600/255;perspective:900px;cursor:pointer;border:0;padding:0;background:none;width:100%;font:inherit;color:inherit}
+  .vkort .in{position:absolute;inset:0;transition:transform .45s;transform-style:preserve-3d}
+  .vkort.vand .in{transform:rotateY(180deg)}
+  .vkort .sida{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:10px;overflow:hidden}
+  .vkort .fram img{display:block;width:100%;height:100%;object-fit:contain}
+  .vkort .bak{transform:rotateY(180deg);background:#fff;border:7px solid #1f5fae;display:flex;align-items:center;justify-content:center;
+    padding:8px 14px;text-align:center;font-weight:600;font-size:1rem;line-height:1.35}
+  @media (prefers-reduced-motion: reduce){ .vkort .in{transition:none} }
+
   .partier{list-style:none;margin:0 0 14px !important;padding:0 !important;display:grid;grid-template-columns:1fr 1fr;gap:6px}
   .partier li{
     display:flex;align-items:center;gap:10px;margin:0;background:#fff;
@@ -548,11 +581,25 @@
       <div class="stack" style="margin-top:0">
         <button class="btn" id="provBtn" type="button"></button>
         <button class="btn ghost" id="shortBtn" type="button">Öva på 10 slumpade frågor</button>
+        <button class="btn ghost lasalla" id="lasAllaBtn" type="button" hidden>Lyssna på hela texten</button>
       </div>
       <p class="hint whoLine">Sparas som <b class="whoName"></b> · <button class="link dark inline changeName" type="button">byt namn</button></p>
       <p class="hint voiceHint" hidden></p>
     </section>
     <div class="view" id="stycken"></div>
+    <section class="card inst" id="instCard" hidden>
+      <div class="cardhead"><h2>Instuderingsfrågor</h2>
+        <button class="btn small ghost" id="instAllaBtn" type="button">Visa alla svar</button></div>
+      <p class="hint" style="margin-top:0">Fundera på svaret först. Tryck sedan på frågan så ser du svaret.</p>
+      <div id="instLista"></div>
+    </section>
+    <section class="card" id="kortCard" hidden>
+      <div class="cardhead"><h2>Begreppskort</h2>
+        <button class="btn small ghost" id="kortVandBtn" type="button">Vänd alla</button></div>
+      <p class="hint" style="margin-top:0">Vad betyder begreppet? Tryck på kortet så vänds det.</p>
+      <div class="kortlek" id="kortlek"></div>
+      <button class="btn ghost" id="kortBlandaBtn" type="button" style="margin-top:12px">Blanda korten</button>
+    </section>
     <section class="card">
       <p class="lead">Klar med läsningen?</p>
       <button class="btn" id="provBtn2" type="button"></button>
@@ -676,7 +723,7 @@ const isQuiz = l => ["glosor", "fragor", "plugga", "klocka", "karta"].includes(l
 function typLabel(l){
   if(l.typ === "glosor") return `Glosor · ${l.glosor.length} ord`;
   if(l.typ === "fragor") return `Frågor · ${l.fragor.length} st`;
-  if(l.typ === "plugga") return `Läsa + prov · ${(l.fragor || []).length} frågor`;
+  if(l.typ === "plugga") return `Läsa${l.kort && l.kort.length ? ", kort" : ""} + prov · ${(l.fragor || []).length} frågor`;
   if(l.typ === "klocka") return `Klockan · ${l.antal || 5} att ställa`;
   if(l.typ === "karta") return `Karta · ${kartPlatser(l).length} ${kartOrd(l, kartPlatser(l).length)}`;
   return l.steg && l.steg.length ? `Uppgift · ${l.steg.length} delar` : "Uppgift";
@@ -735,7 +782,7 @@ function show(id){
   document.body.classList.toggle("kartvy", id !== "home" && !!L && L.typ === "karta");
   if(K && K.wrap.isConnected) requestAnimationFrame(ritaOverlay);
   if(TTS) speechSynthesis.cancel();
-  playingAll = false; reading = -1;
+  playingAll = false; reading = -1; lasAllaPa = false;
   window.scrollTo(0, 0);
 }
 
@@ -809,15 +856,83 @@ function renderRead(l){
   el("provBtn").textContent = el("provBtn2").textContent = `Gör provet (${n} frågor)`;
   el("shortBtn").hidden = n <= 10;
   el("stycken").innerHTML = (l.stycken || []).map(styckeHtml).join("");
+  el("lasAllaBtn").hidden = !TTS || !(l.stycken || []).length;
+  el("lasAllaBtn").textContent = "Lyssna på hela texten";
+  renderInstudering(l);
+  renderKort(l);
   if(TTS) pickVoice("sv");
 }
 
+/* Text i laxor.js: "stycke", ["punkt", ...], { bild }, { extra:"överkurs" } */
+const textHtml = arr => (Array.isArray(arr) ? arr : [arr]).map(t =>
+  typeof t === "string" ? `<p>${markup(t)}</p>`
+  : Array.isArray(t) ? `<ul>${t.map(p => `<li>${markup(p)}</li>`).join("")}</ul>`
+  : t && t.extra ? `<p class="extra"><span class="tagg">Extra</span>${markup(t.extra)}</p>`
+  : bildHtml(t && t.bild)
+).join("");
+/* Det som läses upp: rubrik, text, punktlistor och extra (inte bilder). */
+const textDelar = arr => (Array.isArray(arr) ? arr : [arr]).flatMap(t =>
+  typeof t === "string" ? [t] : Array.isArray(t) ? t : t && t.extra ? ["Extra. " + t.extra] : []);
+
+/* Instuderingsfrågor: { q:"fråga", a:"svar" eller [delar som i text] } */
+function renderInstudering(l){
+  const fr = l.instudering || [];
+  el("instCard").hidden = !fr.length;
+  el("instAllaBtn").textContent = "Visa alla svar";
+  el("instLista").innerHTML = fr.map((f, n) => `<details>
+    <summary><span class="nr">${n + 1}.</span><span>${markup(f.q)}</span><span class="pil" aria-hidden="true">›</span></summary>
+    <div class="svar">${TTS ? sayHtml(plain([f.q, ...textDelar(f.a)].join(". ")), "say small") : ""}${textHtml(f.a)}</div>
+  </details>`).join("");
+}
+el("instAllaBtn").onclick = () => {
+  const d = [...el("instLista").querySelectorAll("details")], visa = d.some(x => !x.open);
+  d.forEach(x => x.open = visa);
+  el("instAllaBtn").textContent = visa ? "Dölj alla svar" : "Visa alla svar";
+};
+
+/* Begreppskort: framsidan är bilden av kortet, baksidan förklaringen.
+   { namn:"envälde", bild:"mapp/kort.jpg", bak:"När en person har all makt i landet." } */
+function renderKort(l, ordning){
+  const k = l.kort || [];
+  el("kortCard").hidden = !k.length;
+  el("kortVandBtn").textContent = "Vänd alla";
+  el("kortlek").innerHTML = (ordning || k).map(c => `<button class="vkort" type="button" aria-label="${esc(c.namn)}, tryck för att vända">
+    <span class="in"><span class="sida fram">${c.bild ? `<img src="${esc(c.bild)}" alt="${esc(c.namn)}" loading="lazy">` : esc(c.namn)}</span>
+    <span class="sida bak">${markup(c.bak)}</span></span></button>`).join("");
+}
+el("kortlek").addEventListener("click", e => {
+  const b = e.target.closest(".vkort"); if(b) b.classList.toggle("vand");
+});
+el("kortVandBtn").onclick = () => {
+  const k = [...el("kortlek").children], vand = k.some(x => !x.classList.contains("vand"));
+  k.forEach(x => x.classList.toggle("vand", vand));
+  el("kortVandBtn").textContent = vand ? "Vänd tillbaka" : "Vänd alla";
+};
+el("kortBlandaBtn").onclick = () => renderKort(L, shuffle((L.kort || []).slice()));
+
+/* Lyssna på hela texten: stycke för stycke, tryck igen för att stoppa. */
+let lasAllaPa = false;
+async function lasAlla(){
+  if(lasAllaPa){ lasAllaPa = false; reading = -1; speechSynthesis.cancel(); stoppaLasning(); return; }
+  lasAllaPa = true;
+  el("lasAllaBtn").textContent = "Stoppa uppläsningen";
+  for(let n = 0; n < (L.stycken || []).length && lasAllaPa; n++){
+    const kort = el("stycken").children[n];
+    if(kort) kort.scrollIntoView({ behavior:"smooth", block:"start" });
+    reading = -1;
+    await readStycke(n);
+  }
+  lasAllaPa = false;
+  el("lasAllaBtn").textContent = "Lyssna på hela texten";
+}
+function stoppaLasning(){
+  el("stycken").querySelectorAll("[data-stycke]").forEach(b => b.classList.remove("playing"));
+  el("lasAllaBtn").textContent = "Lyssna på hela texten";
+}
+el("lasAllaBtn").onclick = lasAlla;
+
 function styckeHtml(s, n){
-  const body = (s.text || []).map(t =>
-    typeof t === "string" ? `<p>${markup(t)}</p>`
-    : Array.isArray(t) ? `<ul>${t.map(p => `<li>${markup(p)}</li>`).join("")}</ul>`
-    : bildHtml(t.bild)
-  ).join("");
+  const body = textHtml(s.text || []);
   return `<section class="card stycke">
     <div class="cardhead"><h2>${esc(s.rubrik)}</h2>${TTS
       ? `<button class="say" type="button" data-stycke="${n}" aria-label="Lyssna på ${esc(s.rubrik)}">${SPEAKER}</button>` : ""}</div>
@@ -838,7 +953,7 @@ async function readStycke(n){
   reading = n;
   const btn = el("stycken").querySelector(`[data-stycke="${n}"]`);
   btn.classList.add("playing");
-  const parts = [s.rubrik, ...(s.text || []).flatMap(t => typeof t === "string" ? [t] : Array.isArray(t) ? t : []), s.ruta];
+  const parts = [s.rubrik, ...textDelar(s.text || []), s.ruta];
   for(const p of parts.filter(Boolean)){
     if(reading !== n) return;
     await speak(plain(p), 1);
@@ -882,7 +997,7 @@ const BILDER = {
     </div></figure>`
 };
 function bildHtml(b){
-  if(b && b.src) return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt)}"></figure>`;
+  if(b && b.src) return `<figure><img src="${esc(b.src)}" alt="${esc(b.alt || b.text || "")}" loading="lazy"${b.bredd ? ` style="max-width:${+b.bredd}px;width:100%"` : ""}>${b.text ? `<figcaption>${esc(b.text)}</figcaption>` : ""}</figure>`;
   if(SYMBOL[b]) return SYMBOL[b];
   return BILDER[b] ? BILDER[b]() : "";
 }
@@ -984,6 +1099,12 @@ function pickVoice(lang){
   const re  = new RegExp("^" + voiceLang + "([-_]|$)", "i");
   const hits = all.filter(v => re.test(v.lang));
   voice = hits.find(v => new RegExp(`${voiceLang}[-_]${voiceLang.toUpperCase()}`, "i").test(v.lang)) || hits[0] || null;
+  /* Svenska: en kvinnlig röst i första hand (iPhone: Alva/Klara, Windows: Sofie/Hedda,
+     Android: Google svenska). Oskar, Mattias och Bengt är mansröster. */
+  if(voiceLang === "sv"){
+    const kvinna = /alva|klara|sofie|hedda|hillevi|astrid|female|google/i, man = /oskar|mattias|bengt|\bmale\b/i;
+    voice = hits.find(v => kvinna.test(v.name) && !man.test(v.name)) || hits.find(v => !man.test(v.name)) || voice;
+  }
   const text = !all.length ? "" : voice ? `Röst: ${voice.name}` : `Ingen röst för ${LANG[voiceLang] || voiceLang} hittades på den här enheten – uppläsningen kan låta fel.`;
   document.querySelectorAll(".voiceHint").forEach(h => {
     h.textContent = text;
@@ -1924,7 +2045,8 @@ el("sayBtn").onclick = () => {
 };
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-say]"); if(b) speak(b.dataset.say);
-  const s = e.target.closest("[data-stycke]"); if(s) readStycke(+s.dataset.stycke);
+  const s = e.target.closest("[data-stycke]");
+  if(s){ if(lasAllaPa){ lasAllaPa = false; stoppaLasning(); } readStycke(+s.dataset.stycke); }
 });
 
 /* Låt tangentbordet vara framme på mobilen: knapparna tar inte fokus från

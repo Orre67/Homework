@@ -177,6 +177,218 @@ const LAXOR = [
     ]
   },
 
+  {
+    id: "so-v49-frihetstiden",
+    amne: "SO",
+    titel: "Frihetstiden",
+    till: "2026-12-04",
+    typ: "plugga",
+    stycken: [
+      {
+        rubrik: "Frihetstiden 1719–1772",
+        text: [
+          { bild:{ src:"frihetstiden/omslag.jpg", text:"Kung Adolf Fredriks namnstämpel", bredd:420 } },
+          "Under *stormaktstiden* var Sverige med i ==många krig==. Sverige var fattigt och befolkningen hade det svårt. År 1718 dog Karl XII, vilket räknas som stormaktstidens slut.",
+          "Tidsperioden som följde kallas för *frihetstiden*. ==Enväldet försvann== och Sveriges befolkning fick ==mer att säga till om==. Man fick tycka och tänka mer fritt."
+        ],
+        ruta: "Det som är märkt Extra är överkurs. Börja med det andra, och läs det extra om du hinner."
+      },
+      {
+        rubrik: "Riksdagen",
+        text: [
+          "För att förhindra att Sverige skulle bli ett envälde igen stiftade (skapade) regeringen en *grundlag*. I denna grundlag stod det att kungen, riksrådet och riksdagen skulle dela på makten. Grundlagen kunde inte ändras om de fyra stånden inte var överens.",
+          { bild:{ src:"frihetstiden/pyramid.jpg", text:"De fyra stånden: adel, präster, borgare och bönder", bredd:300 } },
+          "Sverige hade fortfarande en kung men *riksdagen* ==styrde==. I riksdagen satt ==adel, präster, borgare och bönder== (de fyra stånden). Riksdagen samlades minst vart tredje år.",
+          { extra:"Trots att alla samhällsklasser i Sverige nu fick vara med och påverka beslut var det ==ändå inte riktigt rättvist==. I Sverige var 90 % av befolkningen bönder, men de hade fortfarande inte mer än en röst. Adeln och borgarna var 2 % av befolkningen men hade också varsin röst." }
+        ]
+      },
+      {
+        rubrik: "Riksrådet",
+        text: [
+          { bild:{ src:"frihetstiden/arvid-horn.jpg", alt:"Porträtt från 1700-talet", bredd:200 } },
+          "När riksdagen inte var samlad var det *riksrådet* som bestämde i Sverige.",
+          { extra:"I riksrådet satt ==kungen och 16 adelsmän==. Rådsherrarna hade var sin röst medan kungen hade två. Kungen kunde alltså bli nedröstad." },
+          "*Arvid Horn* var ==kanslipresident== och ledde arbetet i riksrådet. Han kämpade för att stärka Sverige genom att ==utveckla jordbruket== och handeln i stället för att gå in i nya krig. Han hade mycket stöd från bönder och äldre män som själva hade upplevt stormaktstidens krig."
+        ]
+      },
+      {
+        rubrik: "Hattarna och mössorna",
+        text: [
+          "Hattar och mössor var ==Sveriges första partier==. Arvid Horn och hans anhängare hörde till mössorna, och hattpartiet bestod av unga adelsmän. Båda partiernas mål var att stärka Sverige, men de hade olika åsikter om hur det skulle gå till.",
+          { bild:{ src:"frihetstiden/hattar-mossor.jpg", text:"Hattarna och mössorna", bredd:320 } },
+          "*Hattarna* ville att Sverige återigen skulle bli starkt genom att ==kriga== och på så sätt vinna mark och makt. Det var främst ==unga adelsmän== som stödde hattarna. De hade inte sett vad alla krig under stormaktstiden hade haft för negativ påverkan på Sveriges befolkning.",
+          "*Mössorna* ville i stället att Sverige skulle stärkas genom ==förbättrat jordbruk== och handel. Det var främst ==bönder== som stödde mössorna.",
+          { extra:"Hattarna tog över makten år 1738. Under åren som de styrde Sverige startade de ==krig mot Ryssland== vid två tillfällen, för att ta tillbaka de områden Sverige förlorat när Karl XII var kung. Det misslyckades och Sveriges befolkning fick det inte bättre." },
+          { extra:"När mössorna återigen fick makten år 1765 var Sverige fattigt på grund av krigen. De ville att Sverige skulle bli ett öppet samhälle där människor fick ha egna åsikter och kunde söka egen kunskap, till exempel i tidningar. Tidigare hade tidningar censurerats. Mössorna tyckte inte att det var bra och ==införde== därför ==tryckfrihet som en del i grundlagen==." }
+        ]
+      },
+      {
+        rubrik: "Ostindiska kompaniet",
+        text: [
+          "Handeln med andra länder ökade under frihetstiden. Rika köpmän i Göteborg bildade *Ostindiska kompaniet*, och de skickade fartyg till Östasien.",
+          "De ==exporterade järn, koppar, tjära och trä==. De ==importerade kryddor, salt, socker, te, kaffe, kakao och tobak==. Varorna såldes främst till andra länder. Köpmännen blev mycket rika på handeln.",
+          { bild:{ src:"frihetstiden/ostindiska.jpg", alt:"Hamn med fartyg och köpmän", bredd:520 } }
+        ]
+      },
+      {
+        rubrik: "Vetenskapsmän under frihetstiden",
+        text: [
+          "Vetenskapen blev stor under den här tidsperioden eftersom det blev tillåtet att tänka fritt. Syftet var att kunna sprida upptäckter och kunskaper för att förbättra människors liv.",
+          "*Anders Celsius* var en av de kända vetenskapsmännen. Han uppfann den ==temperaturskala== som vi använder i dag, Celsius-skalan.",
+          "*Carl von Linné* var ytterligare en vetenskapsman. Han undersökte bland annat växter och djur. Han ==delade in alla växter och djur i släkter och gav dem latinska namn==.",
+          { bild:{ src:"frihetstiden/linne-vaxter.jpg", text:"Växter med latinska namn", bredd:260 } }
+        ]
+      },
+      {
+        rubrik: "Spår från frihetstiden",
+        text: [
+          "Det finns många spår av frihetstiden kvar än i dagens samhälle. Till exempel använder vi Celsius-skalan och Carl von Linnés system för att ordna växter och djur i olika grupper, och även deras latinska namn.",
+          "Fler exempel på spår av frihetstiden i dagens samhälle är:",
+          ["Ett första steg mot demokrati", "Grundlagar", "Tryckfrihetslagen", "Partier"]
+        ]
+      }
+    ],
+
+    /* Frågorna att träna på inför provet, med svar ur texten. */
+    instudering: [
+      { q:"Varför kallas frihetstiden just frihetstiden?",
+        a:"Enväldet försvann och befolkningen fick mer att säga till om. Man fick tycka och tänka mer fritt." },
+      { q:"Vad handlade de första grundlagarna om?",
+        a:["Att kungen, riksrådet och riksdagen skulle dela på makten, så att Sverige inte skulle bli ett envälde igen.",
+           "Grundlagen kunde inte ändras om inte de fyra stånden var överens.",
+           { extra:"År 1765 lade mössorna till tryckfrihet i grundlagen." }] },
+      { q:"Hur styrdes Sverige under frihetstiden?",
+        a:"Sverige hade fortfarande en kung, men det var riksdagen som styrde. Kungen, riksrådet och riksdagen delade på makten. När riksdagen inte var samlad bestämde riksrådet." },
+      { q:"Beskriv riksdagen.",
+        a:["I riksdagen satt de fyra stånden: adel, präster, borgare och bönder. Riksdagen styrde Sverige och samlades minst vart tredje år.",
+           { extra:"Det var inte riktigt rättvist. Bönderna var 90 % av befolkningen men hade bara en röst, precis som adeln och borgarna som var 2 %." }] },
+      { q:"Beskriv riksrådet.",
+        a:["Riksrådet bestämde i Sverige när riksdagen inte var samlad. Arvid Horn var kanslipresident och ledde arbetet.",
+           { extra:"I riksrådet satt kungen och 16 adelsmän. Rådsherrarna hade en röst var och kungen två, så kungen kunde bli nedröstad." }] },
+      { q:"Berätta vad du vet om Arvid Horn.",
+        a:"Han var kanslipresident och ledde arbetet i riksrådet. Han hörde till mössorna och ville stärka Sverige genom att utveckla jordbruket och handeln i stället för att gå i nya krig. Han hade stöd från bönder och äldre män som själva hade upplevt stormaktstidens krig." },
+      { q:"Vad var hattarna och mössorna?",
+        a:"Sveriges första partier. Båda ville stärka Sverige, men de hade olika åsikter om hur det skulle gå till." },
+      { q:"Berätta om hattarna.",
+        a:["Hattarna ville göra Sverige starkt igen genom att kriga och vinna mark och makt. Det var främst unga adelsmän som stödde dem. De hade inte sett hur krigen under stormaktstiden hade drabbat befolkningen.",
+           { extra:"Hattarna tog makten 1738 och startade krig mot Ryssland två gånger för att ta tillbaka förlorade områden. Det misslyckades." }] },
+      { q:"Berätta om mössorna.",
+        a:["Mössorna ville stärka Sverige genom förbättrat jordbruk och handel. Det var främst bönder som stödde dem. Arvid Horn hörde till mössorna.",
+           { extra:"Mössorna fick makten igen 1765. De ville ha ett öppet samhälle och införde tryckfrihet i grundlagen." }] },
+      { q:"Hur såg hattarna och mössorna på krig?",
+        a:"Hattarna ville kriga för att vinna mark och makt. Mössorna ville undvika krig och i stället satsa på jordbruk och handel." },
+      { q:"Berätta om Ostindiska kompaniet.",
+        a:"Rika köpmän i Göteborg bildade Ostindiska kompaniet. De skickade fartyg till Östasien och handlade med varor som främst såldes vidare till andra länder. Köpmännen blev mycket rika." },
+      { q:"Vad exporterade Sverige?",
+        a:"Järn, koppar, tjära och trä." },
+      { q:"Vad importerade Sverige?",
+        a:"Kryddor, salt, socker, te, kaffe, kakao och tobak." },
+      { q:"Berätta om Anders Celsius.",
+        a:"En vetenskapsman under frihetstiden. Han uppfann temperaturskalan som vi använder i dag, Celsius-skalan." },
+      { q:"Berätta om Carl von Linné.",
+        a:"En vetenskapsman som undersökte växter och djur. Han delade in alla växter och djur i släkter och gav dem latinska namn." },
+      { q:"Nämn några spår från frihetstiden.",
+        a:[["Celsius-skalan", "Linnés system och de latinska namnen på växter och djur", "Ett första steg mot demokrati", "Grundlagar", "Tryckfrihetslagen", "Partier"]] }
+    ],
+
+    /* Begreppskorten. Framsidan är kortet ur häftet, baksidan förklaringen.
+       Baksidorna är tryckta spegelvänt i häftet, här sitter de på rätt kort. */
+    kort: [
+      { namn:"frihetstiden",         bild:"frihetstiden/kort-frihetstiden.jpg",         bak:"Perioden då riksdagen hade makten i svensk politik och landet var fritt från envälde." },
+      { namn:"envälde",              bild:"frihetstiden/kort-envalde.jpg",              bak:"När en person har all makt i landet." },
+      { namn:"riksdagen",            bild:"frihetstiden/kort-riksdagen.jpg",            bak:"De fyra stånden som hade sammanträde minst vart tredje år." },
+      { namn:"riksrådet",            bild:"frihetstiden/kort-riksradet.jpg",            bak:"En grupp adelsmän som styrde Sverige och fattade alla beslut när riksdagen inte var sammankallad." },
+      { namn:"Arvid Horn",           bild:"frihetstiden/kort-arvid-horn.jpg",           bak:"Kanslipresident i riksrådet. Tillhörde mössorna." },
+      { namn:"mössorna",             bild:"frihetstiden/kort-mossorna.jpg",             bak:"Partiet som var sparsamma och satsade på fred och jordbruk." },
+      { namn:"hattarna",             bild:"frihetstiden/kort-hattarna.jpg",             bak:"Partiet som ville ha revansch på Ryssland och använda pengar till handel." },
+      { namn:"grundlagar",           bild:"frihetstiden/kort-grundlagar.jpg",           bak:"Lagar som handlar om hur landet ska styras." },
+      { namn:"tryckfrihet",          bild:"frihetstiden/kort-tryckfrihet.jpg",          bak:"Rätten att få säga vad man vill i tryckt skrift." },
+      { namn:"censur",               bild:"frihetstiden/kort-censur.jpg",               bak:"De eller den som styr ett land vill kontrollera information och kan även förbjuda information." },
+      { namn:"export",               bild:"frihetstiden/kort-export.jpg",               bak:"När man säljer varor till utlandet." },
+      { namn:"import",               bild:"frihetstiden/kort-import.jpg",               bak:"När man köper varor från utlandet." },
+      { namn:"Ostindiska kompaniet", bild:"frihetstiden/kort-ostindiska-kompaniet.jpg", bak:"Handelsbolag som hade ensamrätt på import av siden, te, porslin och kryddor från Kina och Indien." },
+      { namn:"Carl von Linné",       bild:"frihetstiden/kort-linne.jpg",                bak:"Känd botanist under 1700-talet som namngav och sorterade alla växter i olika kategorier." }
+    ],
+
+    fragor: [
+      { q:"Vilka år var frihetstiden?",
+        a:"1719–1772", fel:["1611–1718", "1772–1809", "1521–1611"] },
+      { q:"Varför kallas frihetstiden just frihetstiden?",
+        a:"Enväldet försvann och folket fick mer att säga till om",
+        fel:["Sverige blev fritt från Danmark", "Alla fick rösta i fria val", "Kungen fick all makt i landet"] },
+      { q:"Vilken händelse räknas som slutet på stormaktstiden?",
+        a:"Karl XII dog år 1718", fel:["Hattarna tog makten 1738", "Ostindiska kompaniet bildades", "Tryckfriheten infördes"] },
+      { q:"Vad handlade de första grundlagarna om?",
+        a:"Att kungen, riksrådet och riksdagen skulle dela på makten",
+        fel:["Att kungen skulle bestämma allt själv", "Att alla skulle få rösta i fria val", "Att Sverige skulle starta krig mot Ryssland"] },
+      { q:"Vem hade mest makt under frihetstiden?",
+        a:"Riksdagen", fel:["Kungen", "Kyrkan", "Ostindiska kompaniet"] },
+      { q:"Vilka fyra stånd satt i riksdagen?",
+        a:"Adel, präster, borgare och bönder",
+        fel:["Kungen, adel, präster och bönder", "Adel, soldater, borgare och bönder", "Präster, köpmän, bönder och kvinnor"] },
+      { q:"Hur ofta samlades riksdagen?",
+        a:"Minst vart tredje år", fel:["Varje vecka", "Vart tionde år", "Bara när kungen ville"] },
+      { q:"Vad gjorde riksrådet?",
+        a:"Bestämde i Sverige när riksdagen inte var samlad",
+        fel:["Valde ny kung", "Ledde armén i krig", "Skrev tidningar"] },
+      { q:"Vem var Arvid Horn?",
+        a:"Kanslipresident som ledde arbetet i riksrådet",
+        fel:["Kung efter Karl XII", "Ledare för hattarna", "Vetenskapsman som uppfann en temperaturskala"] },
+      { q:"Hur ville Arvid Horn stärka Sverige?",
+        a:"Genom att utveckla jordbruket och handeln i stället för att kriga",
+        fel:["Genom att starta krig mot Ryssland", "Genom att ge kungen mer makt", "Genom att förbjuda tidningar"] },
+      { q:"Vad var hattarna och mössorna?",
+        a:"Sveriges första partier", fel:["Två adelssläkter", "Två handelsbolag", "Två delar av riksrådet"] },
+      { q:"Vad ville hattarna?",
+        a:"Göra Sverige starkt genom krig och vinna mark och makt",
+        fel:["Stärka Sverige genom bättre jordbruk och handel", "Införa tryckfrihet", "Ge bönderna fler röster"] },
+      { q:"Vilka stödde främst hattarna?",
+        a:"Unga adelsmän", fel:["Bönder", "Äldre män som varit med i krigen", "Präster"] },
+      { q:"Vad ville mössorna?",
+        a:"Stärka Sverige genom förbättrat jordbruk och handel",
+        fel:["Vinna tillbaka mark genom krig", "Ge kungen all makt igen", "Stänga handeln med andra länder"] },
+      { q:"Vilka stödde främst mössorna?",
+        a:"Bönder", fel:["Unga adelsmän", "Kungen", "Köpmännen i Ostindiska kompaniet"] },
+      { q:"Hur såg hattarna och mössorna på krig?",
+        a:"Hattarna ville kriga, mössorna ville undvika krig",
+        fel:["Mössorna ville kriga, hattarna ville undvika krig", "Båda ville kriga mot Ryssland", "Ingen av dem brydde sig om krig"] },
+      { q:"Var bildades Ostindiska kompaniet?",
+        a:"I Göteborg", fel:["I Stockholm", "I Uppsala", "I Kina"] },
+      { q:"Vad exporterade Sverige?",
+        a:"Järn, koppar, tjära och trä", fel:["Te, kaffe och kakao", "Kryddor, socker och tobak", "Siden och porslin"] },
+      { q:"Vad importerade Sverige?",
+        a:"Kryddor, salt, socker, te, kaffe, kakao och tobak", fel:["Järn, koppar, tjära och trä", "Bara guld och silver", "Vete och potatis"] },
+      { q:"Vad är Anders Celsius känd för?",
+        a:"Han uppfann temperaturskalan vi använder i dag", fel:["Han gav växter latinska namn", "Han ledde riksrådet", "Han bildade Ostindiska kompaniet"] },
+      { q:"Vad är Carl von Linné känd för?",
+        a:"Han delade in växter och djur i släkter och gav dem latinska namn",
+        fel:["Han uppfann termometern", "Han var kung under frihetstiden", "Han ledde hattarna"] },
+      { q:"Vilket av de här är ett spår från frihetstiden i dag?",
+        a:"Tryckfrihetslagen", fel:["Enväldet", "Stormaktstidens krig", "De fyra stånden i riksdagen"] },
+      { q:"Vad betyder envälde?",
+        a:"När en person har all makt i landet", fel:["När folket bestämmer", "När riksdagen styr", "När två partier delar på makten"] },
+      { q:"Vad betyder tryckfrihet?",
+        a:"Rätten att få säga vad man vill i tryckt skrift", fel:["Rätten att trycka egna pengar", "Att kungen bestämmer vad tidningarna skriver", "Att man får rösta på vem man vill"] },
+      { q:"Vad betyder censur?",
+        a:"Att den som styr kontrollerar och kan förbjuda information", fel:["Att alla får skriva vad de vill", "Att man räknar rösterna i ett val", "Att man säljer varor till utlandet"] },
+      { q:"Vad är export?",
+        a:"När man säljer varor till utlandet", fel:["När man köper varor från utlandet", "När man förbjuder handel", "När man byter varor inom landet"] },
+      { q:"Vad är import?",
+        a:"När man köper varor från utlandet", fel:["När man säljer varor till utlandet", "När man tillverkar varor själv", "När man skickar soldater utomlands"] },
+      { q:"Extra: Varför var riksdagen inte riktigt rättvis?",
+        a:"Bönderna var 90 % av folket men hade ändå bara en röst",
+        fel:["Bara kungen fick rösta", "Kvinnorna hade flest röster", "Adeln hade inte någon röst alls"] },
+      { q:"Extra: Hur många röster hade kungen i riksrådet?",
+        a:"Två", fel:["En", "Sexton", "Alla röster"] },
+      { q:"Extra: Vad hände när hattarna styrde?",
+        a:"De startade krig mot Ryssland två gånger, men misslyckades",
+        fel:["De införde tryckfrihet", "De vann tillbaka allt Karl XII förlorat", "De bildade Ostindiska kompaniet"] },
+      { q:"Extra: Vad gjorde mössorna när de fick makten 1765?",
+        a:"Införde tryckfrihet som en del i grundlagen",
+        fel:["Startade krig mot Ryssland", "Gav kungen all makt igen", "Förbjöd alla tidningar"] }
+    ]
+  },
+
   /* ---- Klocka: dra visarna så att klockan visar rätt tid ------------------
      antal   hur många klockslag per omgång (5 som standard)
      former  vilka slags klockslag som kommer: "hel" (Klockan 5), "over"
@@ -273,6 +485,14 @@ const LAXOR = [
               blir en flervalsfråga – svarsalternativen blandas varje gång.
               Utan fel-listan får man skriva svaret själv (som typ "fragor").
               bild:"centerpartiet" visar en partisymbol ovanför frågan.
+
+     Valfritt:
+     instudering  frågor att fundera på, där svaret visas när man trycker:
+                  { q:"fråga", a:"svar" } – a kan också vara en lista som text.
+     kort         begreppskort som vänds när man trycker:
+                  { namn:"envälde", bild:"mapp/kort.jpg", bak:"förklaringen" }
+     I text (och i svaren) blir { extra:"..." } ett stycke märkt Extra.
+     En bild med bildtext: { bild:{ src:"mapp/bild.jpg", text:"bildtext", bredd:300 } }
   --------------------------------------------------------------------------- */
 
 ];

@@ -89,6 +89,20 @@ gång; utan `fel` skriver man svaret själv. `bild` på en fråga visar en parti
 Har provet fler än 10 frågor finns även knappen "Öva på 10 slumpade frågor" –
 de rundorna räknas som övning, inte som ett helt prov.
 
+Plugga har tre valfria tillägg:
+
+```js
+  instudering: [ { q:"Beskriv riksdagen.", a:["I riksdagen satt ...", { extra:"Överkurs ..." }] } ],
+  kort: [ { namn:"envälde", bild:"frihetstiden/kort-envalde.jpg", bak:"När en person har all makt i landet." } ]
+```
+
+`instudering` visas efter texten: man trycker på frågan så fälls svaret ut.
+`kort` blir begreppskort som vänds när man trycker, med knappar för att vända
+alla och blanda. `{ extra:"..." }` i en text eller ett svar blir ett stycke märkt
+Extra. Knappen "Lyssna på hela texten" läser alla stycken i följd, och på svenska
+väljs en kvinnlig röst om enheten har en (Alva/Klara på iPhone, Sofie/Hedda på
+Windows). Bilderna till frihetstiden ligger i `frihetstiden/`, urklippta ur häftet.
+
 Partisymbolerna är partiernas egna symboler, sparade som `partier/<namn>.svg` och
 beskurna till bara symbolen (utan partinamn):
 
